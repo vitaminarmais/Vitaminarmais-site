@@ -32,13 +32,13 @@ collections:
               - name: category
                 label: Categoria principal
                 widget: select
-                options: [magnesio, omega-3, saude-feminina, probioticos, multivitaminicos, vitamina-d, beleza]
+                options: [magnesio, omega-3, saude-feminina, probioticos, multivitaminicos, vitamina-d, beleza, vitaminas-e-minerais, desporto, digestao, bem-estar, saude-masculina, criancas, ossos-e-articulacoes]
               - name: categories
                 label: Categorias
                 widget: select
                 multiple: true
-                options: [magnesio, omega-3, saude-feminina, probioticos, multivitaminicos, vitamina-d, beleza]
-              - { name: price, label: Preço em Kz (só números), widget: number, value_type: int, min: 0 }
+                options: [magnesio, omega-3, saude-feminina, probioticos, multivitaminicos, vitamina-d, beleza, vitaminas-e-minerais, desporto, digestao, bem-estar, saude-masculina, criancas, ossos-e-articulacoes]
+              - { name: price, label: Preço em Kz (só números, vazio = confirmar), widget: number, value_type: int, min: 0, required: false }
               - { name: image, label: Fotografia do produto, widget: image }
               - { name: alt, label: Descrição da fotografia, widget: string, required: false }
               - { name: shortDescription, label: Descrição curta, widget: text }

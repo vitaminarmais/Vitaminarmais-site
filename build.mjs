@@ -62,11 +62,14 @@ const orgSchema = {
 };
 function card(p) {
   const cats = p.categories?.length ? p.categories : [p.category];
-  return `<article class="card" data-product data-categories="${cats.join(' ')}" data-search-text="${esc(normalize(`${p.name} ${p.brand} ${cats.map(catName).join(' ')}`))}">
+  return `<article class="card" data-product data-categories="${cats.join(' ')}" data-search-text="${esc(normalize(`${p.name} ${p.brand} ${cats.map(catName).join(' ')} ${p.presentation || ''}`))}">
   <a href="/produto/${p.slug}/"><img src="${p.image}" alt="${esc(p.alt || p.name)}" loading="lazy"></a>
   <span class="badge ${p.availability === 'pronta-entrega' ? 'ready' : ''}">${p.availability === 'pronta-entrega' ? `Pronta entrega em Luanda${p.stock ? ` · ${p.stock} unidade` : ''}` : 'Por encomenda'}</span>
   <h3><a href="/produto/${p.slug}/">${esc(p.name)}</a></h3><p class="muted">${esc(p.shortDescription)}</p>
   <div class="price">${money(p.price)}</div><a class="btn whats" href="${productWa(p)}">Encomendar no WhatsApp</a></article>`;
+}
+function searchBox(id, placeholder = 'Pesquisar: magnésio, ómega, probiótico…') {
+  return `<div class="searchbox" data-searchbox><label class="sr-only" for="${id}">Pesquisar produtos</label><span class="search-icon" aria-hidden="true">⌕</span><input id="${id}" class="search" data-search type="search" placeholder="${placeholder}" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="${id}-list" aria-autocomplete="list"><button class="search-clear" data-clear type="button" aria-label="Limpar pesquisa" hidden>×</button><div class="suggestions" id="${id}-list" role="listbox" aria-label="Sugestões de produtos" hidden></div></div>`;
 }
 const featured = products.filter(p => p.featured);
 const ready = products.filter(p => p.availability === 'pronta-entrega');
@@ -77,6 +80,7 @@ writePage('/', layout({
   body: `<section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">Vitaminas e suplementos em Angola</div>
   <h1>Suplementos genuínos, selecionados com critério, para Luanda.</h1>
   <p class="lead">Produtos verificados e enviados a partir de Portugal, com informação clara de apresentação, preço e prazo. Encomende pelo WhatsApp e receba em Luanda.</p>
+  ${searchBox('pesquisa-inicio')}<p class="search-hint">Escreva 3 letras e escolha: “mag”, “ome”, “prob”, “colag”…</p>
   <div class="actions"><a class="btn" href="/catalogo/">Ver catálogo</a><a class="btn light" href="/pronta-entrega/">Pronta entrega em Luanda</a></div></div>
   <div class="hero-card"><img src="/images/produtos/magnesio-healthyworld.jpg" alt="Magnésio HealthyWorld disponível na Vitaminar+"><h3>Escolha informada</h3><p class="muted">Forma, quantidade por dose e apresentação explicadas sem promessas exageradas.</p></div></div></section>
   <section><div class="wrap"><div class="eyebrow">Categorias</div><h2>Encontre por objetivo</h2><div class="grid">
@@ -96,9 +100,11 @@ function catalogPage(route, title, description, list, intro) {
   writePage(route, layout({ title, description, route,
     schema: { '@context': 'https://schema.org', '@type': 'ItemList', name: title, itemListElement: list.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${base}/produto/${p.slug}/`, name: p.name })) },
     body: `<section><div class="wrap"><div class="eyebrow">Vitaminar+ · Luanda</div><h1>${esc(title.split('|')[0].trim())}</h1><p class="lead">${esc(intro)}</p>
-    <input class="search" data-search type="search" placeholder="Pesquisar produto ou marca" aria-label="Pesquisar produtos">
-    <div class="filters"><button class="chip active" data-filter="todos">Todos</button>${categories.map(c => `<button class="chip" data-filter="${c.slug}">${esc(c.name)}</button>`).join('')}</div>
-    <div class="grid">${list.map(card).join('') || '<p>Ainda não há produtos publicados nesta categoria. Peça disponibilidade no WhatsApp.</p>'}</div></div></section>` }));
+    ${searchBox('pesquisa-catalogo')}
+    <div class="filters" role="group" aria-label="Filtrar por categoria"><button class="chip active" data-filter="todos">Todos <span>${list.length}</span></button>${categories.map(c => { const n = list.filter(p => (p.categories || [p.category]).includes(c.slug)).length; return n ? `<button class="chip" data-filter="${c.slug}">${esc(c.name)} <span>${n}</span></button>` : ''; }).join('')}</div>
+    <p class="result-count" data-result-count aria-live="polite"></p>
+    <div class="grid" data-grid>${list.map(card).join('') || '<p>Ainda não há produtos publicados nesta categoria. Peça disponibilidade no WhatsApp.</p>'}</div>
+    <div class="empty" data-empty hidden><h3>Sem resultados</h3><p class="muted">Experimente outra palavra ou peça o produto no WhatsApp — confirmamos se conseguimos encomendar.</p><a class="btn whats" href="${wa('Olá Vitaminar+, procuro um produto que não encontrei no site.')}">Pedir no WhatsApp</a></div></div></section>` }));
 }
 catalogPage('catalogo', 'Catálogo de vitaminas e suplementos em Luanda | Vitaminar+', 'Catálogo de vitaminas e suplementos genuínos com preços em Kz e entrega em Luanda, Angola. Encomende pelo WhatsApp.', products, 'Preços em kwanzas, apresentação clara e encomenda direta pelo WhatsApp. A taxa de entrega em Luanda é calculada conforme a localização.');
 catalogPage('pronta-entrega', 'Pronta entrega em Luanda | Vitaminar+', 'Produtos em pronta entrega em Luanda, com stock limitado. Confirme disponibilidade e taxa de entrega pelo WhatsApp.', ready, 'Produtos já disponíveis para entrega em Luanda, em quantidades limitadas. Confirme disponibilidade antes de pagar.');
@@ -108,7 +114,7 @@ for (const c of categories) {
 }
 for (const p of products) {
   const schema = { '@context': 'https://schema.org', '@type': 'Product', name: p.name, image: base + p.image, description: p.description, brand: { '@type': 'Brand', name: p.brand },
-    offers: { '@type': 'Offer', url: `${base}/produto/${p.slug}/`, priceCurrency: 'AOA', price: p.price, availability: p.availability === 'pronta-entrega' ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder', areaServed: 'Luanda' } };
+    offers: { '@type': 'Offer', url: `${base}/produto/${p.slug}/`, priceCurrency: 'AOA', ...(p.price ? { price: p.price } : {}), availability: p.availability === 'pronta-entrega' ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder', areaServed: 'Luanda' } };
   writePage(`produto/${p.slug}`, layout({ title: `${p.name} em Luanda | Vitaminar+`, description: `${p.name}: ${p.shortDescription} Preço ${money(p.price)}, entrega em Luanda. Encomende pelo WhatsApp.`, route: `produto/${p.slug}`, image: p.image, schema,
     body: `<section><div class="wrap product-page"><img src="${p.image}" alt="${esc(p.alt || p.name)}"><div>
     <span class="badge ${p.availability === 'pronta-entrega' ? 'ready' : ''}">${p.availability === 'pronta-entrega' ? 'Pronta entrega em Luanda' : 'Por encomenda'}</span>
@@ -142,6 +148,11 @@ const simplePages = [
 for (const [route, title, description, body] of simplePages) {
   writePage(route, layout({ title, description, route, schema: orgSchema, body: `<section><div class="wrap">${body}<div class="actions"><a class="btn whats" href="${wa('Olá Vitaminar+, quero fazer uma encomenda.')}">Falar no WhatsApp</a></div></div></section>` }));
 }
+const searchIndex = products.map(p => { const cats = p.categories?.length ? p.categories : [p.category]; return {
+  n: p.name, b: p.brand || '', c: cats.map(catName).join(' · '), p: money(p.price), i: p.image, s: p.slug,
+  k: normalize(`${p.name} ${p.brand || ''} ${cats.map(catName).join(' ')} ${p.presentation || ''} ${p.shortDescription || ''}`).slice(0, 320)
+}; });
+fs.writeFileSync(path.join(dist, 'search-index.json'), JSON.stringify(searchIndex));
 fs.writeFileSync(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /admin/\nSitemap: ${base}/sitemap.xml\n`);
 fs.writeFileSync(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${base}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(dist, '_headers'), `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n`);
