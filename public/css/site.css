@@ -43,3 +43,5 @@ footer{background:#111827;color:#e5e7eb;padding:2.5rem 0}footer a{color:#fff}.fo
 .testimonial{position:relative;padding:1.4rem}.quote-mark{font-size:3rem;line-height:.6;color:var(--orange);font-weight:900}.testimonial .quote{font-size:1.3rem;margin:.8rem 0}
 @media(max-width:900px){.trustbar{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:520px){.trustbar{grid-template-columns:1fr}.hero-badge{top:1.4rem;left:1.4rem}}
+/* Botão flutuante acima do selo Powered by Netlify no telemóvel */
+@media(max-width:640px){.float-whats{width:auto;right:.75rem;bottom:calc(5.25rem + env(safe-area-inset-bottom,0px));padding:.78rem 1.05rem;font-size:.95rem;z-index:40}}
