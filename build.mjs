@@ -47,12 +47,12 @@ function layout({ title, description, route = '/', image = '/images/hero-vitamin
 <div class="top">${esc(site.announcement)}</div>
 <header><div class="wrap nav"><a class="logo" href="/">Vitaminar<span>+</span></a>
 <nav><a href="/catalogo/">Catálogo</a><a href="/pronta-entrega/">Pronta entrega</a><a href="/como-encomendar/">Como encomendar</a><a href="/entregas-e-pagamento/">Entregas</a><a href="/perguntas-frequentes/">Dúvidas</a></nav>
-<a class="btn whats" href="${wa('Olá Vitaminar+, quero informações sobre um produto.')}">WhatsApp</a></div></header>
+<div class="nav-actions"><button class="btn light cart-btn" type="button" data-cart-open>🛒 Carrinho <span data-cart-count>0</span></button><a class="btn whats" href="${wa('Olá Vitaminar+, quero informações sobre um produto.')}">WhatsApp</a></div></div></header>
 <main>${body}</main>
 <footer><div class="wrap foot"><div><h3>Vitaminar+</h3><p>Suplementos genuínos selecionados com critério, verificados e enviados a partir de Portugal, com entrega em Luanda.</p><p class="muted">Os suplementos alimentares não substituem uma alimentação variada e equilibrada nem o acompanhamento de um profissional de saúde.</p></div>
 <div><h3>Comprar</h3><p><a href="/catalogo/">Catálogo</a><br><a href="/pronta-entrega/">Pronta entrega em Luanda</a><br><a href="/como-encomendar/">Como encomendar</a></p></div>
 <div><h3>Contacto</h3><p><a href="${site.whatsapp}">WhatsApp</a><br><a href="${site.instagram}">Instagram @vitaminarmais</a></p></div></div></footer>
-<a class="btn whats float-whats" href="${wa('Olá Vitaminar+, quero informações sobre um produto.')}">Falar no WhatsApp</a>
+<div class="cart-overlay" data-cart-overlay hidden></div><aside class="cart-drawer" data-cart-drawer hidden aria-label="Carrinho"><div class="cart-head"><h2>O seu carrinho</h2><button type="button" data-cart-close aria-label="Fechar">×</button></div><div data-cart-items></div><div class="cart-summary" data-cart-summary></div><p class="muted">Taxa de entrega em Luanda confirmada no WhatsApp conforme a localização. Pagamento: 50% para confirmar e 50% na receção, ou 100% se preferir.</p><a class="btn whats cart-checkout" data-cart-checkout href="${site.whatsapp}" target="_blank" rel="noopener">Enviar encomenda no WhatsApp</a><button class="btn light" type="button" data-cart-clear>Limpar carrinho</button></aside><a class="btn whats float-whats" href="${wa('Olá Vitaminar+, quero informações sobre um produto.')}">Falar no WhatsApp</a>
 <script src="/js/site.js" defer></script></body></html>`;
 }
 const orgSchema = {
@@ -66,7 +66,7 @@ function card(p) {
   <a href="/produto/${p.slug}/"><img src="${p.image}" alt="${esc(p.alt || p.name)}" loading="lazy"></a>
   <span class="badge ${p.availability === 'pronta-entrega' ? 'ready' : ''}">${p.availability === 'pronta-entrega' ? `Pronta entrega em Luanda${p.stock ? ` · ${p.stock} unidade` : ''}` : 'Por encomenda'}</span>
   <h3><a href="/produto/${p.slug}/">${esc(p.name)}</a></h3><p class="muted">${esc(p.shortDescription)}</p>
-  <div class="price">${money(p.price)}</div><a class="btn whats" href="${productWa(p)}">Encomendar no WhatsApp</a></article>`;
+  <div class="price">${money(p.price)}</div><button class="btn" type="button" data-add-cart data-slug="${p.slug}" data-name="${esc(p.name)}" data-price="${p.price||0}" data-image="${p.image}">Adicionar ao carrinho</button><a class="btn whats" href="${productWa(p)}">Encomendar no WhatsApp</a></article>`;
 }
 function searchBox(id, placeholder = 'Pesquisar: magnésio, ómega, probiótico…') {
   return `<div class="searchbox" data-searchbox><label class="sr-only" for="${id}">Pesquisar produtos</label><span class="search-icon" aria-hidden="true">⌕</span><input id="${id}" class="search" data-search type="search" placeholder="${placeholder}" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="${id}-list" aria-autocomplete="list"><button class="search-clear" data-clear type="button" aria-label="Limpar pesquisa" hidden>×</button><div class="suggestions" id="${id}-list" role="listbox" aria-label="Sugestões de produtos" hidden></div></div>`;
@@ -127,7 +127,7 @@ for (const p of products) {
     <p><strong>Apresentação:</strong> ${esc(p.presentation || 'Confirmar no WhatsApp')}<br><strong>Categoria:</strong> ${(p.categories || [p.category]).map(catName).join(', ')}<br>
     <strong>Entrega:</strong> apenas em Luanda, com taxa conforme a localização.<br><strong>Prazo:</strong> ${p.availability === 'pronta-entrega' ? 'confirmar no WhatsApp' : `habitualmente ${site.deliveryTime}`}.</p>
     <p>${esc(p.description)}</p><div class="notice">Pagamento: 50% para confirmar a encomenda e 50% na receção, ou 100% no ato da encomenda se preferir.</div>
-    <div class="actions"><a class="btn whats" href="${productWa(p)}">Encomendar no WhatsApp</a><a class="btn light" href="/catalogo/">Voltar ao catálogo</a></div>
+    <div class="actions"><button class="btn" type="button" data-add-cart data-slug="${p.slug}" data-name="${esc(p.name)}" data-price="${p.price||0}" data-image="${p.image}">Adicionar ao carrinho</button><a class="btn whats" href="${productWa(p)}">Encomendar no WhatsApp</a><a class="btn light" href="/catalogo/">Voltar ao catálogo</a></div>
     </div></div></section>` }));
 }
 const simplePages = [
