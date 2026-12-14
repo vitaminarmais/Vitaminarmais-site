@@ -1,0 +1,87 @@
+# Administração Vitaminar+ — Sveltia CMS
+# Antes de publicar: substituir vitaminarmais/Vitaminarmais-site pelo repositório GitHub da Nelma.
+# Autenticação: GitHub. Em Cloudflare Pages/Netlify é necessário configurar OAuth
+# conforme o README. Nunca colocar passwords ou tokens neste ficheiro.
+backend:
+  name: github
+  repo: vitaminarmais/Vitaminarmais-site
+  branch: main
+# Para testar localmente com um servidor Git local compatível, pode ativar-se:
+# local_backend: true
+locale: pt
+site_url: https://www.vitaminarmais.com
+display_url: https://www.vitaminarmais.com
+media_folder: public/images/uploads
+public_folder: /images/uploads
+collections:
+  - name: produtos
+    label: Produtos
+    files:
+      - name: lista-produtos
+        label: Lista de produtos
+        file: src/data/products.json
+        fields:
+          - name: products
+            label: Produtos
+            widget: list
+            summary: "{{name}} — {{price}} Kz"
+            fields:
+              - { name: name, label: Nome do produto, widget: string }
+              - { name: slug, label: Endereço da página (sem espaços nem acentos), widget: string }
+              - { name: brand, label: Marca, widget: string }
+              - name: category
+                label: Categoria principal
+                widget: select
+                options: [magnesio, omega-3, saude-feminina, probioticos, multivitaminicos, vitamina-d, beleza]
+              - name: categories
+                label: Categorias
+                widget: select
+                multiple: true
+                options: [magnesio, omega-3, saude-feminina, probioticos, multivitaminicos, vitamina-d, beleza]
+              - { name: price, label: Preço em Kz (só números), widget: number, value_type: int, min: 0 }
+              - { name: image, label: Fotografia do produto, widget: image }
+              - { name: alt, label: Descrição da fotografia, widget: string, required: false }
+              - { name: shortDescription, label: Descrição curta, widget: text }
+              - { name: description, label: Descrição completa, widget: text }
+              - { name: presentation, label: Apresentação, widget: string, required: false }
+              - name: availability
+                label: Disponibilidade
+                widget: select
+                options:
+                  - { label: Por encomenda, value: encomenda }
+                  - { label: Pronta entrega em Luanda, value: pronta-entrega }
+              - { name: stock, label: Stock em Luanda, widget: number, value_type: int, min: 0, required: false }
+              - { name: featured, label: Mostrar nos destaques, widget: boolean, default: false }
+              - { name: active, label: Produto visível no site, widget: boolean, default: true }
+  - name: categorias
+    label: Categorias
+    files:
+      - name: lista-categorias
+        label: Lista de categorias
+        file: src/data/categories.json
+        fields:
+          - name: categories
+            label: Categorias
+            widget: list
+            summary: "{{name}}"
+            fields:
+              - { name: name, label: Nome, widget: string }
+              - { name: slug, label: Endereço (sem espaços nem acentos), widget: string }
+              - { name: description, label: Descrição, widget: text }
+              - { name: seoTitle, label: Título para o Google, widget: string }
+              - { name: seoDescription, label: Descrição para o Google, widget: text }
+  - name: definicoes
+    label: Definições do site
+    files:
+      - name: site
+        label: Contactos e textos gerais
+        file: src/data/site.json
+        fields:
+          - { name: name, label: Nome, widget: string }
+          - { name: url, label: Domínio final (https://...), widget: string }
+          - { name: description, label: Descrição geral, widget: text }
+          - { name: whatsapp, label: Link WhatsApp, widget: string }
+          - { name: instagram, label: Link Instagram, widget: string }
+          - { name: deliveryArea, label: Área de entrega, widget: string }
+          - { name: deliveryTime, label: Prazo habitual, widget: string }
+          - { name: announcement, label: Faixa no topo, widget: string }
