@@ -196,12 +196,12 @@
     document.querySelectorAll('[data-cart-count]').forEach(function(e){e.textContent=count;});
     var box=document.querySelector('[data-cart-items]'),sum=document.querySelector('[data-cart-summary]'),checkout=document.querySelector('[data-cart-checkout]');
     if(!box)return;
-    if(!cart.length){box.innerHTML='<p class="muted">O carrinho está vazio. Adicione produtos do catálogo.</p>';sum.innerHTML='';checkout.href='https://wa.me/351929227383?text='+encodeURIComponent('Olá Vitaminar+, quero fazer uma encomenda.');return;}
+    if(!cart.length){box.innerHTML='<p class="muted">O carrinho está vazio. Adicione produtos do catálogo.</p>';sum.innerHTML='';checkout.href='https://wa.me/244939678506?text='+encodeURIComponent('Olá Vitaminar+, quero fazer uma encomenda.');return;}
     box.innerHTML=cart.map(function(i){return '<div class="cart-item"><img src="'+esc(i.image)+'" alt=""><div><strong>'+esc(i.name)+'</strong><div class="muted">'+(i.price?money(i.price):'Confirmar preço')+'</div><div class="qty"><button type="button" data-dec="'+esc(i.slug)+'">−</button><span>'+i.qty+'</span><button type="button" data-inc="'+esc(i.slug)+'">+</button><button type="button" data-remove="'+esc(i.slug)+'">Remover</button></div></div><strong>'+(i.price?money(i.price*i.qty):'—')+'</strong></div>';}).join('');
     sum.innerHTML='<div><span>Subtotal</span><strong>'+money(total)+(unknown?' + confirmar':'')+'</strong></div><div><span>50% para confirmar</span><strong>'+money(Math.round(total/2))+(unknown?' + confirmar':'')+'</strong></div><div><span>Entrega em Luanda</span><strong>A confirmar</strong></div>';
     var lines=['Olá Vitaminar+, quero encomendar:',''].concat(cart.map(function(i){return '• '+i.qty+' × '+i.name+' — '+(i.price?money(i.price*i.qty):'confirmar preço');}));
     lines.push('','Subtotal: '+money(total)+(unknown?' (mais itens a confirmar)':''),'50% para confirmar: '+money(Math.round(total/2)),'Zona de entrega em Luanda: ','Pode confirmar disponibilidade, taxa de entrega e prazo?');
-    checkout.href='https://wa.me/351929227383?text='+encodeURIComponent(lines.join('\n'));
+    checkout.href='https://wa.me/244939678506?text='+encodeURIComponent(lines.join('\n'));
   }
   document.addEventListener('click',function(e){
     var add=e.target.closest('[data-add-cart]');
