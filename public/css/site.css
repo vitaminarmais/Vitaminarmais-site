@@ -35,3 +35,11 @@ footer{background:#111827;color:#e5e7eb;padding:2.5rem 0}footer a{color:#fff}.fo
 .empty{background:var(--cream);border:1px dashed var(--line);border-radius:22px;padding:1.6rem;text-align:center;margin-top:1rem}
 .card{content-visibility:auto;contain-intrinsic-size:auto 420px}
 @media(max-width:520px){.suggestion-price{font-size:.92rem}.searchbox .search{font-size:1rem}}
+.hero-card{position:relative}.hero-card .hero-img{aspect-ratio:4/3;object-fit:cover;border-radius:20px}
+.hero-badge{position:absolute;top:2rem;left:2rem;background:var(--orange);color:#fff;font-weight:900;border-radius:999px;padding:.45rem .9rem;box-shadow:0 10px 24px rgba(194,65,12,.28)}
+.trustbar{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2.2rem}
+.trustbar>div{background:rgba(255,255,255,.88);border:1px solid var(--line);border-radius:18px;padding:1rem}
+.trustbar strong{display:block;color:var(--orange2);margin-bottom:.25rem}.trustbar span{color:var(--muted);font-size:.95rem}
+.testimonial{position:relative;padding:1.4rem}.quote-mark{font-size:3rem;line-height:.6;color:var(--orange);font-weight:900}.testimonial .quote{font-size:1.3rem;margin:.8rem 0}
+@media(max-width:900px){.trustbar{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.trustbar{grid-template-columns:1fr}.hero-badge{top:1.4rem;left:1.4rem}}

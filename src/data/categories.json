@@ -59,43 +59,99 @@
   {
    "description": "Proteínas, creatina e nutrição desportiva selecionados com critério.",
    "name": "Desporto",
-   "seoDescription": "Desporto genuínos selecionados com critério, verificados e enviados a partir de Portugal para entrega em Luanda. Veja preços e encomende pelo WhatsApp.",
-   "seoTitle": "Comprar desporto em Luanda | Vitaminar+",
+   "seoDescription": "Nutrição desportiva selecionada com critério, verificada e enviada a partir de Portugal para entrega em Luanda. Veja preços e encomende pelo WhatsApp.",
+   "seoTitle": "Comprar nutrição desportiva em Luanda | Vitaminar+",
    "slug": "desporto"
   },
   {
    "description": "Produtos para a rotina digestiva, apresentados com linguagem responsável.",
    "name": "Digestão",
-   "seoDescription": "Digestão genuínos selecionados com critério, verificados e enviados a partir de Portugal para entrega em Luanda. Veja preços e encomende pelo WhatsApp.",
-   "seoTitle": "Comprar digestão em Luanda | Vitaminar+",
+   "seoDescription": "Produtos para a rotina digestiva selecionados com critério, verificados e enviados a partir de Portugal para entrega em Luanda.",
+   "seoTitle": "Comprar produtos para digestão em Luanda | Vitaminar+",
    "slug": "digestao"
   },
   {
-   "description": "Suplementos de bem-estar geral selecionados com critério, sem promessas exageradas.",
+   "description": "Melatonina, ashwagandha, L-teanina e outros produtos associados à rotina do sono e ao relaxamento, sem promessas de tratamento.",
+   "name": "Sono e stress",
+   "seoDescription": "Produtos associados ao sono e ao relaxamento selecionados com critério, verificados e enviados a partir de Portugal para entrega em Luanda.",
+   "seoTitle": "Produtos para sono e stress em Luanda | Vitaminar+",
+   "slug": "sono-e-stress"
+  },
+  {
+   "description": "Vitaminas do complexo B, ferro, ginseng, maca e outros produtos associados à energia e à redução do cansaço, conforme o rótulo.",
+   "name": "Energia e fadiga",
+   "seoDescription": "Suplementos associados à energia e à fadiga selecionados com critério, com preços em Kz e entrega em Luanda. Confirme disponibilidade no WhatsApp.",
+   "seoTitle": "Produtos para energia e fadiga em Luanda | Vitaminar+",
+   "slug": "energia-e-fadiga"
+  },
+  {
+   "description": "CoQ10, ubiquinol e fórmulas associadas à rotina cardiovascular e circulatória, apresentadas com linguagem responsável.",
+   "name": "Coração e circulação",
+   "seoDescription": "Produtos associados ao coração e à circulação selecionados com critério, verificados e enviados a partir de Portugal para Luanda.",
+   "seoTitle": "Coração e circulação em Luanda | Vitaminar+",
+   "slug": "coracao-e-circulacao"
+  },
+  {
+   "description": "Lion’s mane, bacopa, ginkgo e outros produtos associados à concentração e à memória, sem promessas exageradas.",
+   "name": "Cérebro e memória",
+   "seoDescription": "Suplementos associados ao cérebro, concentração e memória selecionados com critério e entrega em Luanda. Veja preços e encomende pelo WhatsApp.",
+   "seoTitle": "Cérebro, concentração e memória em Luanda | Vitaminar+",
+   "slug": "cerebro-e-memoria"
+  },
+  {
+   "description": "Berberina, chá verde e produtos associados ao controlo de peso e ao metabolismo, sem substituir alimentação equilibrada nem acompanhamento profissional.",
+   "name": "Peso e metabolismo",
+   "seoDescription": "Produtos associados ao peso e ao metabolismo selecionados com critério, verificados e enviados a partir de Portugal para entrega em Luanda.",
+   "seoTitle": "Controlo de peso e metabolismo em Luanda | Vitaminar+",
+   "slug": "controlo-de-peso"
+  },
+  {
+   "description": "Produtos associados às defesas naturais e à rotina respiratória, apresentados sem promessas de tratamento.",
+   "name": "Imunidade e respiração",
+   "seoDescription": "Suplementos associados à imunidade e à respiração selecionados com critério, com preços em Kz e entrega em Luanda.",
+   "seoTitle": "Imunidade e respiração em Luanda | Vitaminar+",
+   "slug": "imunidade-e-respiracao"
+  },
+  {
+   "description": "Quercetina, resveratrol, glutationo, vitamina C e outros antioxidantes selecionados com critério.",
+   "name": "Antioxidantes",
+   "seoDescription": "Antioxidantes genuínos selecionados com critério, verificados e enviados a partir de Portugal para entrega em Luanda.",
+   "seoTitle": "Antioxidantes em Luanda | Vitaminar+",
+   "slug": "antioxidantes"
+  },
+  {
+   "description": "Produtos associados à tiroide e ao equilíbrio hormonal. Em caso de medicação ou diagnóstico, procure orientação profissional antes de usar.",
+   "name": "Tiroide e hormonas",
+   "seoDescription": "Produtos associados à tiroide e às hormonas selecionados com critério e entrega em Luanda. Confirme disponibilidade e adequação no WhatsApp.",
+   "seoTitle": "Tiroide e hormonas em Luanda | Vitaminar+",
+   "slug": "tiroide-e-hormonas"
+  },
+  {
+   "description": "Outros produtos de bem-estar geral selecionados com critério, sem promessas exageradas.",
    "name": "Bem-estar",
-   "seoDescription": "Bem-estar genuínos selecionados com critério, verificados e enviados a partir de Portugal para entrega em Luanda. Veja preços e encomende pelo WhatsApp.",
-   "seoTitle": "Comprar bem-estar em Luanda | Vitaminar+",
+   "seoDescription": "Outros produtos de bem-estar selecionados com critério, verificados e enviados a partir de Portugal para entrega em Luanda.",
+   "seoTitle": "Bem-estar em Luanda | Vitaminar+",
    "slug": "bem-estar"
   },
   {
    "description": "Produtos de bem-estar masculino selecionados com critério.",
    "name": "Saúde masculina",
-   "seoDescription": "Saúde masculina genuínos selecionados com critério, verificados e enviados a partir de Portugal para entrega em Luanda. Veja preços e encomende pelo WhatsApp.",
-   "seoTitle": "Comprar saúde masculina em Luanda | Vitaminar+",
+   "seoDescription": "Produtos de bem-estar masculino selecionados com critério, verificados e enviados a partir de Portugal para entrega em Luanda.",
+   "seoTitle": "Saúde masculina em Luanda | Vitaminar+",
    "slug": "saude-masculina"
   },
   {
    "description": "Vitaminas e suplementos infantis. Confirme sempre a idade indicada no rótulo.",
    "name": "Crianças",
-   "seoDescription": "Crianças genuínos selecionados com critério, verificados e enviados a partir de Portugal para entrega em Luanda. Veja preços e encomende pelo WhatsApp.",
-   "seoTitle": "Comprar crianças em Luanda | Vitaminar+",
+   "seoDescription": "Vitaminas e suplementos infantis selecionados com critério e entrega em Luanda. Confirme sempre a idade indicada no rótulo.",
+   "seoTitle": "Vitaminas para crianças em Luanda | Vitaminar+",
    "slug": "criancas"
   },
   {
    "description": "Produtos associados à rotina de ossos e articulações.",
    "name": "Ossos e articulações",
-   "seoDescription": "Ossos e articulações genuínos selecionados com critério, verificados e enviados a partir de Portugal para entrega em Luanda. Veja preços e encomende pelo WhatsApp.",
-   "seoTitle": "Comprar ossos e articulações em Luanda | Vitaminar+",
+   "seoDescription": "Produtos associados à rotina de ossos e articulações, selecionados com critério e entrega em Luanda.",
+   "seoTitle": "Ossos e articulações em Luanda | Vitaminar+",
    "slug": "ossos-e-articulacoes"
   }
  ]

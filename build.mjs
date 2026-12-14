@@ -28,7 +28,7 @@ function writePage(route, html) {
   fs.writeFileSync(path.join(dir, 'index.html'), html);
   urls.push(route === '/' ? '/' : `/${route}/`);
 }
-function layout({ title, description, route = '/', image = '/images/produtos/magnesio-healthyworld.jpg', schema = '', body }) {
+function layout({ title, description, route = '/', image = '/images/hero-vitaminar.jpg', schema = '', body }) {
   const canonical = base + (route === '/' ? '/' : `/${route}/`);
   return `<!doctype html>
 <html lang="pt">
@@ -82,9 +82,14 @@ writePage('/', layout({
   <p class="lead">Produtos verificados e enviados a partir de Portugal, com informação clara de apresentação, preço e prazo. Encomende pelo WhatsApp e receba em Luanda.</p>
   ${searchBox('pesquisa-inicio')}<p class="search-hint">Escreva 3 letras e escolha: “mag”, “ome”, “prob”, “colag”…</p>
   <div class="actions"><a class="btn" href="/catalogo/">Ver catálogo</a><a class="btn light" href="/pronta-entrega/">Pronta entrega em Luanda</a></div></div>
-  <div class="hero-card"><img src="/images/produtos/magnesio-healthyworld.jpg" alt="Magnésio HealthyWorld disponível na Vitaminar+"><h3>Escolha informada</h3><p class="muted">Forma, quantidade por dose e apresentação explicadas sem promessas exageradas.</p></div></div></section>
-  <section><div class="wrap"><div class="eyebrow">Categorias</div><h2>Encontre por objetivo</h2><div class="grid">
-  ${categories.map(c => `<a class="card cat" href="/categoria/${c.slug}/"><h3>${esc(c.name)}</h3><p class="muted">${esc(c.description)}</p><strong>Ver produtos →</strong></a>`).join('')}
+  <div class="hero-card"><img class="hero-img" src="/images/hero-vitaminar.jpg" alt="Produtos reais do catálogo Vitaminar+: magnésio, ómega-3, probiótico, onagra e multivitamínico"><div class="hero-badge">${products.length} produtos no catálogo</div><h3>Escolha informada</h3><p class="muted">Forma, quantidade por dose e apresentação explicadas sem promessas exageradas.</p></div></div>
+  <div class="wrap trustbar" aria-label="Sinais de confiança">
+  <div><strong>✓ Verificados</strong><span>Selecionados com critério e enviados a partir de Portugal</span></div>
+  <div><strong>✓ Entrega em Luanda</strong><span>Taxa conforme a localização, confirmada antes da encomenda</span></div>
+  <div><strong>✓ Pagamento 50% / 50%</strong><span>50% para confirmar e 50% na receção, ou 100% se preferir</span></div>
+  <div><strong>✓ Apoio no WhatsApp</strong><span>Confirme disponibilidade, prazo e apresentação antes de pagar</span></div></div></section>
+  <section><div class="wrap"><div class="eyebrow">Categorias</div><h2>Encontre por objetivo</h2><p class="lead">Categorias mais claras para chegar depressa ao que procura — ou pesquise por 3 letras no topo da página.</p><div class="grid">
+  ${categories.map(c => ({...c,n:products.filter(p=>(p.categories||[p.category]).includes(c.slug)).length})).filter(c=>c.n>1).sort((a,b)=>b.n-a.n).slice(0,16).map(c => `<a class="card cat" href="/categoria/${c.slug}/"><span class="badge">${c.n} produtos</span><h3>${esc(c.name)}</h3><p class="muted">${esc(c.description)}</p><strong>Ver produtos →</strong></a>`).join('')}
   </div></div></section>
   <section class="alt"><div class="wrap"><div class="eyebrow">Destaques</div><h2>Produtos em destaque</h2><div class="grid">${featured.map(card).join('')}</div></div></section>
   <section><div class="wrap"><div class="eyebrow">Como funciona</div><h2>Encomendar é simples</h2><div class="grid steps">
@@ -92,8 +97,8 @@ writePage('/', layout({
   <div class="card step"><h3>Confirme os detalhes</h3><p class="muted">Confirmamos disponibilidade, preço, prazo e taxa de entrega.</p></div>
   <div class="card step"><h3>Confirme a encomenda</h3><p class="muted">50% para confirmar e 50% na receção, ou 100% no ato se preferir.</p></div>
   <div class="card step"><h3>Receba em Luanda</h3><p class="muted">Prazo habitual de ${site.deliveryTime}, salvo indicação diferente na confirmação.</p></div></div></div></section>
-  <section class="alt"><div class="wrap"><div class="eyebrow">Clientes</div><h2>O que dizem as clientes</h2><div class="grid3">
-  ${['Preciso repetir a encomenda.', 'Sim, já recebi.', 'Bem recebido. Obrigado.'].map(q => `<div class="card"><p class="quote">“${q}”</p><p class="muted">Testemunho real, anonimizado.</p></div>`).join('')}
+  <section class="alt"><div class="wrap"><div class="eyebrow">Clientes</div><h2>O que dizem as clientes</h2><p class="lead">Mensagens reais de clientes, sem nomes nem dados pessoais.</p><div class="grid3">
+  ${['Preciso repetir a encomenda.', 'Sim, já recebi.', 'Bem recebido. Obrigado.'].map(q => `<div class="card testimonial"><div class="quote-mark" aria-hidden="true">“</div><p class="quote">${q}</p><p class="muted">Cliente Vitaminar+ · testemunho real, anonimizado e partilhado com autorização.</p></div>`).join('')}
   </div></div></section>`
 }));
 function catalogPage(route, title, description, list, intro) {
