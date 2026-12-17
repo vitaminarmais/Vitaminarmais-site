@@ -45,7 +45,7 @@ function layout({ title, description, route = '/', image = '/images/hero-vitamin
 </head>
 <body>
 <div class="top">${esc(site.announcement)}</div>
-<header><div class="wrap nav"><a class="logo" href="/">Vitaminar<span>+</span></a>
+<header><div class="wrap nav"><a class="logo" href="/" aria-label="Vitaminar+ — página inicial"><img src="/images/logo-simbolo-256.png" alt="" width="256" height="256" fetchpriority="high"><span class="logo-text">Vitaminar<span>+</span></span></a>
 <nav><a href="/catalogo/">Catálogo</a><a href="/pronta-entrega/">Pronta entrega</a><a href="/como-encomendar/">Como encomendar</a><a href="/entregas-e-pagamento/">Entregas</a><a href="/perguntas-frequentes/">Dúvidas</a></nav>
 <div class="nav-actions"><button class="btn light cart-btn" type="button" data-cart-open>🛒 Carrinho <span data-cart-count>0</span></button><a class="btn whats" href="${wa('Olá Vitaminar+, quero informações sobre um produto.')}">WhatsApp</a></div></div></header>
 <main>${body}</main>

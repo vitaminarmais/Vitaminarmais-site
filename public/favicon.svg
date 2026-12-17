@@ -1,1 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#ea580c"/><text x="50" y="68" text-anchor="middle" font-family="Arial,sans-serif" font-size="58" font-weight="900" fill="#fff">V+</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <circle cx="120" cy="120" r="120" fill="#E86A17"/>
+  <polyline points="52,78 104,176 156,78" fill="none" stroke="#FFF8F0" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M182 31v42M161 52h42" stroke="#FFF8F0" stroke-width="14" stroke-linecap="round"/>
+</svg>
